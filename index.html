@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portfolio Modern</title>
+    <style>
+        /* ============ 1. พื้นและเอฟเฟกต์  ============ */
+        :root {
+            --text-primary: #ffffff;
+            --text-secondary: #cccccc;
+            --accent: #00c3ff;
+            --border-light: rgba(255,255,255,0.2);
+            --bg-main: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-primary);
+            line-height: 1.6;
+            background: var(--bg-main);
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+            padding-bottom: 50px; 
+        }
+        /* ดาว */
+        body::before {
+            content: "";
+            position: fixed; 
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: transparent url("https://www.transparenttextures.com/patterns/stardust.png") repeat;
+            animation: moveStars 200s linear infinite;
+            opacity: 0.4;
+            z-index: -2;
+            pointer-events: none; 
+        }
+        @keyframes moveStars {
+            from { background-position: 0 0; } 
+            to { background-position: 1000px 1000px; }
+        }
+        /* ดาวตก */
+        .shooting-star {
+            position: absolute;
+            width: 2px;
+            height: 80px;
+            background: linear-gradient(-45deg, white, rgba(255,255,255,0));
+            opacity: 0.8;
+            border-radius: 50%;
+            animation: shooting 3s linear infinite;
+            z-index: -1;
+        }
+        @keyframes shooting {
+            0% { transform: translate(0,0) rotate(45deg); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translate(-600px,600px) rotate(45deg); opacity: 0; }
+        }
+
+        /* ============ 2. หัวและข้อมูลส่วนตัว ============ */
+        header {
+            background: rgba(0,0,0,0.4);
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-light);
+            backdrop-filter: blur(6px);
+        }
+        .profile-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 10px;
+        }
+        .profile-glow {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            padding: 6px;
+            background: conic-gradient(from 0deg, #ff00ff, #00ffff, #ff00ff);
+            animation: rotateBorder 6s linear infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .profile-glow img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            z-index: 2;
+        }
+        @keyframes rotateBorder {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        section {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 30px 20px;
+            background: rgba(0,0,0,0.5);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            border: 1px solid var(--border-light);
+            backdrop-filter: blur(4px);
+        }
+        section h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: var(--accent);
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 8px;
+            text-align: center;
+            border-color: #ffffff;
+        }
+        .field { margin-bottom: 12px; }
+        .label { font-weight: bold; color: var(--text-secondary); font-size: 14px; }
+        .value { font-size: 16px; color: var(--text-primary); margin-top: 4px; }
+
+        /* ============ 3. ประวัติการศึกษา ============ */
+        .timeline-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 30px;
+            width: 4px;
+            height: 100%;
+            background-color: #ffffff;
+            z-index: 0;
+        }
+        .timeline-item {
+            position: relative;
+            display: flex;
+            margin-bottom: 25px;
+            align-items: center;
+            z-index: 1;
+        }
+        .timeline-point {
+            width: 25px;
+            height: 25px;
+            background-color: #00ffff;
+            border-radius: 50%;
+            border: 4px solid #fff;
+            z-index: 2;
+            margin-right: 20px;
+        }
+        .timeline-card {
+            flex: 1;
+            background: linear-gradient(135deg, #00ffff, #00ffff);
+            border-radius: 20px;
+            padding: 15px 25px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            color: #333;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            position: relative;
+            overflow: hidden;
+        }
+        .timeline-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+        .timeline-card h3 {
+            color: #000000;
+            margin-top: 0;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        .timeline-card p {
+            margin: 5px 0;
+            font-size: 0.9rem;
+        }
+        
+        /* ============ 4. ทักษะ ============ */
+        .skills-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .skill-button {
+            display: flex;
+            align-items: center;
+            padding: 15px 25px;
+            background: linear-gradient(135deg, #00ffff, #00ffff);
+            border-radius: 25px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        .skill-button:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+        .skill-icon {
+            margin-right: 15px;
+            width: 30px;
+            height: 30px;
+            color: #000000;
+        }
+        .skill-button p {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #4a4a4a;
+        }
+        
+        /* ============ 5. Gallery ============ */
+        .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+        }
+        .gallery-item {
+        background: rgba(0,0,0,0.3);
+        border: 1px solid var(--border-light);
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+        }
+        .gallery-item img, .gallery-item video {
+        width: 100%;
+        display: block;
+        height: auto;
+        }
+        .gallery-item p {
+        margin: 10px;
+        font-size: 15px;
+        color: var(--text-secondary);
+        }
+        
+        /* ============ ส่วนงานอดิเรก ============ */
+        .hobbies-container {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+        }
+        .hobby-button {
+        display: flex;
+        align-items: center;
+        padding: 15px 25px;
+        background: linear-gradient(135deg, #ffffff, #fff2f5);
+        border-radius: 25px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        cursor: pointer;
+        }
+        .hobby-button:hover {
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+        .hobby-button p {
+        margin: 0;
+        font-size: 1rem;
+        font-weight: 500;
+        color: #4a4a4a;
+        }
+        /* ============ 7. Sidebar  ============ */
+        .sidebar {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+            padding: 10px;
+            border-radius: 12px;
+            border: 1px solid var(--border-light);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .sidebar a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 1.2em;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            background: rgba(255,255,255,0.1);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            position: relative;
+        }
+        .sidebar a:hover {
+            background: var(--accent);
+            color: #090a0f;
+            transform: scale(1.1);
+            box-shadow: 0 4px 10px rgba(0, 195, 255, 0.5);
+        }
+        .sidebar a:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            right: 50px;
+            top: 50%;
+            transform: translateY(-50%);
+            white-space: nowrap;
+            background: rgba(0,0,0,0.8);
+            color: var(--text-primary);
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 14px;
+            opacity: 1;
+            visibility: visible;
+            transition: opacity 0.3s;
+        }
+
+/* ============ ช่องทางติดต่อ ============ */
+.field {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+.contact-icon {
+    width: 24px;
+    height: 24px;
+    color: var(--text-primary);
+}
+.field .value {
+    display: inline-block; 
+    padding: 10px 15px;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(2px);
+    transition: background 0.3s ease;
+}
+.field .value:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+    </style>
+</head>
+<body>
+
+    <div class="shooting-star" style="top:5%; left:90%; animation-delay:1s;"></div>
+    <div class="shooting-star" style="top:12%; left:80%; animation-delay:2s;"></div>
+    <div class="shooting-star" style="top:18%; left:70%; animation-delay:1.5s;"></div>
+    <div class="shooting-star" style="top:25%; left:60%; animation-delay:2.3s;"></div>
+    <div class="shooting-star" style="top:32%; left:85%; animation-delay:1.8s;"></div>
+    <div class="shooting-star" style="top:38%; left:75%; animation-delay:2.6s;"></div>
+    <div class="shooting-star" style="top:44%; left:65%; animation-delay:1.2s;"></div>
+    <div class="shooting-star" style="top:50%; left:55%; animation-delay:2.8s;"></div>
+    <div class="shooting-star" style="top:56%; left:82%; animation-delay:1.7s;"></div>
+    <div class="shooting-star" style="top:62%; left:72%; animation-delay:2.1s;"></div>
+    <div class="shooting-star" style="top:68%; left:62%; animation-delay:1.4s;"></div>
+    <div class="shooting-star" style="top:74%; left:92%; animation-delay:2.5s;"></div>
+    <div class="shooting-star" style="top:80%; left:78%; animation-delay:1.9s;"></div>
+    <div class="shooting-star" style="top:86%; left:68%; animation-delay:2.2s;"></div>
+    <div class="shooting-star" style="top:92%; left:58%; animation-delay:1.3s;"></div>
+    <div class="shooting-star" style="top:15%; left:88%; animation-delay:2s;"></div>
+    <div class="shooting-star" style="top:27%; left:76%; animation-delay:1.6s;"></div>
+    <div class="shooting-star" style="top:41%; left:64%; animation-delay:2.4s;"></div>
+    <div class="shooting-star" style="top:53%; left:54%; animation-delay:1.1s;"></div>
+    <div class="shooting-star" style="top:89%; left:83%; animation-delay:2.7s;"></div>
+
+    <header>
+        <div class="profile-container">
+            <div class="profile-glow">
+                <img src="emi7.jpg" alt="รูปโปรไฟล์">
+            </div>
+        </div>
+        <h1>นนทพัทธ์ สุขกำเนิด</h1>
+        <section id="about">
+            <h2>ประวัติ</h2>
+            <p>
+                สวัสดีครับ ผมชื่อ <strong>นนทพัทธ์ สุขกำเนิด</strong> เป็นผู้ที่สนใจด้านเทคโนโลยีสารสนเทศและการพัฒนาโปรแกรม มีความมุ่งมั่นในการเรียนรู้สิ่งใหม่ ๆ โดยเฉพาะด้าน <strong>การเขียนโปรแกรม, IoT, และการพัฒนาเว็บไซต์</strong> นอกจากนี้ยังชื่นชอบการทำงานเป็นทีม การแก้ปัญหาเชิงสร้างสรรค์ และการนำความรู้ไปพัฒนางานจริง
+            </p>
+            <p>
+                เป้าหมายของผมคือการเติบโตในสายงานด้านเทคโนโลยี เพื่อสร้างนวัตกรรมที่สามารถช่วยเหลือผู้คนและสังคมได้
+            </p>
+        </section>
+    </header>
+
+    <section id="personal"> 
+        <h2>ข้อมูลส่วนตัว</h2> 
+        <div class="field"> 
+            <div class="label">ชื่อ</div> 
+            <div class="value">นาย นนทพัทธ์ สุขกำเนิด</div> 
+        </div> 
+        <div class="field">
+            <div class="label">ที่อยู่</div>
+            <div class="value">ตำบล โคกสำโรง, อำเภอ โคกสำโรง, จังหวัดลพบุรี</div>
+        </div> 
+        <div class="field"> 
+            <div class="label">วันเกิด</div> 
+            <div class="value">03 ตุลาคม 2549 (อายุ 18 ปี)</div>
+        </div> 
+        <div class="field"> 
+            <div class="label">ครอบครัว</div> 
+            <div class="value">พ่อ แม่ น้อง</div> 
+        </div> 
+    </section>
+
+    <section id="education"> 
+        <h2>ประวัติการศึกษา</h2>
+        <div class="timeline-container">
+            <div class="timeline-item highschool">
+                <div class="timeline-point"></div>
+                <div class="timeline-card">
+                    <h3>มัธยมศึกษาตอนปลาย</h3>
+                    <p>วิทยาลัยเทคนิคลพบุรี</p>
+                    <p>2564 – 2567</p>
+                </div>
+            </div>
+            <div class="timeline-item middle-school">
+                <div class="timeline-point"></div>
+                <div class="timeline-card">
+                    <h3>มัธยมศึกษาตอนต้น</h3>
+                    <p>โรงเรียนเทศบาล2วัดแก้วจันทรราม</p>
+                    <p>2561 – 2563</p>
+                </div>
+            </div>
+            <div class="timeline-item primary-school">
+                <div class="timeline-point"></div>
+                <div class="timeline-card">
+                    <h3>ประถมศึกษา</h3>
+                    <p>โรงเรียนเทศบาล2วัดแก้วจันทรราม</p>
+                    <p>2555 – 2560</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2>ทักษะ</h2>
+        <div class="skills-container">
+            <div class="skill-button">
+                <div class="skill-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                </div>
+                <p>การทำงานเป็นทีม</p>
+            </div>
+            <div class="skill-button">
+                <div class="skill-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14c-1.66 0-3-1.34-3-3V5c0-1.66 1.34-3 3-3s3 1.34 3 3v6c0 1.66-1.34 3-3 3zm5-3c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-4.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
+                </div>
+                <p>ร้องเพลง</p>
+            </div>
+            <div class="skill-button">
+                <div class="skill-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M7 16V9c0-2.21 1.79-4 4-4s4 1.79 4 4v7H7zm-2 0V9c0-3.31 2.69-6 6-6s6 2.69 6 6v7h-6v4h-2v-4H5zm12-4c0 1.1-.9 2-2 2h-1v-2h1c1.1 0 2-.9 2-2zM4 19h16v2H4z"/></svg>
+                </div>
+                <p>วาดภาพ</p>
+            </div>
+            <div class="skill-button">
+                <div class="skill-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M14.6 16.6l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4zm-5.2 0L2 12l6-6 1.4 1.4-4.6 4.6 4.6 4.6-1.4 1.4z"/></svg>
+                </div>
+                <p>เขียนโปรแกรม</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects"> 
+        <h2>ผลงาน</h2> 
+        <div class="gallery"> 
+            <div class="gallery-item"> 
+                <img src="emi1.jpg" alt="Project A"> 
+                <p>Project A — ป้ายบ้าน</p> 
+            </div> 
+            <div class="gallery-item"> 
+                <img src="emi2.jpg" alt="Project B"> 
+                <p>Project B — ป้ายบ้านเหมือนกันแค่เปลี่ยนสี</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="certificates"> 
+        <h2>เกียรติบัตร / รางวัล</h2> 
+        <div class="gallery">
+            <div class="gallery-item"> 
+                <img src="emi5.jpg" alt="Certificate 1"> 
+                <p>รางวัล The เฮอร์ต้า (2565)</p> 
+            </div> 
+            <div class="gallery-item"> 
+                <img src="emi6.gif" alt="Certificate 2"> 
+                <p>เกียรติบัตรอบรมเป็นคาโป (2566)</p> 
+            </div> 
+        </div> 
+    </section>
+
+    <section id="activities"> 
+        <h2>กิจกรรม</h2> 
+        <div class="gallery"> 
+            <div class="gallery-item"> 
+                <img src="emi4.jpg" alt="Activity 1"> 
+                <p>หารูปไม่เจอ (2564)</p>
+            </div> 
+            <div class="gallery-item"> 
+                <img src="emi3.jpg" alt="Activity 2"> 
+                <p>หารูปไม่เจอ (2565)</p> 
+            </div> 
+        </div> 
+    </section>
+
+    <section id="hobbies"> 
+    <h2>งานอดิเรก</h2> 
+    <div class="hobbies-container">
+        <div class="hobby-button">
+            <p>ร้องเพลง</p>
+        </div> 
+        <div class="hobby-button">
+            <p>เล่นดนตรี</p>
+        </div> 
+        <div class="hobby-button">
+            <p>ออกกำลังกาย</p>
+        </div> 
+    </div> 
+</section>
+
+    <section id="contact"> 
+    <h2>ช่องทางติดต่อ</h2> 
+    <div class="field"> 
+        <div class="contact-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.63 21 3 13.37 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.46.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        </div>
+        <div class="value">092-316-2090</div> 
+    </div> 
+    <div class="field"> 
+        <div class="contact-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        </div>
+        <div class="value">timesukkumnerd@gmail.com</div> 
+    </div> 
+    <div class="field"> 
+        <div class="contact-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5c0-2.2 1.8-4 4-4s4 1.8 4 4v2.5h-2v3h2v6.58c4.6-.94 8-4.97 8-9.8z"/></svg>
+        </div>
+        <div class="value">
+            <a class="contact-links" href="https://www.facebook.com/timesukkumnerd/">facebook/Emi</a>
+        </div> 
+    </div> 
+    <div class="field"> 
+        <div class="contact-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4c0 3.2-2.6 5.8-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8C2 4.6 4.6 2 7.8 2zm8.4 2.2H7.8c-3.1 0-5.6 2.5-5.6 5.6v8.4c0 3.1 2.5 5.6 5.6 5.6h8.4c3.1 0 5.6-2.5 5.6-5.6V7.8c0-3.1-2.5-5.6-5.6-5.6zM12 9.5c-1.4 0-2.5 1.1-2.5 2.5s1.1 2.5 2.5 2.5 2.5-1.1 2.5-2.5S13.4 9.5 12 9.5zM12 17c-2.8 0-5-2.2-5-5s2.2-5 5-5 5 2.2 5 5-2.2 5-5 5zm5-10c-0.6 0-1-0.4-1-1s0.4-1 1-1 1 0.4 1 1-0.4 1-1 1z"/></svg>
+        </div>
+        <div class="value">
+            <a class="contact-links" href="https://www.instagram.com/the_balladeer__/">instagram/the_balladeer__</a>
+        </div> 
+    </div> 
+</section>
+
+    <div class="sidebar">
+        </div>
+
+</body>
+</html>
